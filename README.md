@@ -11,7 +11,7 @@ Use a Visual Studio 2022 x64 developer shell. The tested Dawn SDK is installed
 at `cpp/vendor/dawn` and was built from the revision used by `webgpu@0.4.0`.
 
 ```powershell
-cmake -S cpp -B cpp/build-dawn -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake -S . -B cpp/build-dawn -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build cpp/build-dawn --target mach1-chat mach1-api-engine -j 8
 ```
 
@@ -25,7 +25,7 @@ From the repository root, the normal command needs no paths or model flags:
 .\cpp\build-dawn\mach1-chat.exe
 ```
 
-Defaults are D3D12, `hf-cache\mach1-local`, `cpp\shaders`, a 32768-token
+Defaults are D3D12, `hf-cache\mach1-local`, `shaders`, a 32768-token
 logical context, and 2048 maximum output tokens. Every value is configurable:
 
 ```powershell
@@ -34,7 +34,7 @@ logical context, and 2048 maximum output tokens. Every value is configurable:
   --context-length 8192 `
   --max-tokens 1024 `
   --model-dir hf-cache\mach1-local `
-  --shader-dir cpp\shaders
+  --shader-dir shaders
 ```
 
 The physical KV cache is allocated for the compiled 32768-context attention
@@ -76,21 +76,21 @@ The server also accepts the same runtime options as chat:
 Compile all frozen WGSL pipelines:
 
 ```powershell
-.\cpp\build-dawn\mach1-compile-shaders.exe d3d12 cpp\shaders
+.\cpp\build-dawn\mach1-compile-shaders.exe d3d12 shaders
 ```
 
 Run the deterministic parity check. The expected result is `newline -> token 2`:
 
 ```powershell
-.\cpp\build-dawn\mach1-load-model.exe d3d12 hf-cache\mach1-local cpp\shaders
+.\cpp\build-dawn\mach1-load-model.exe d3d12 hf-cache\mach1-local shaders
 ```
 
 The current 32768-context shader set contains 48 validated pipelines.
 
 ## Repository Layout
 
-- `cpp/src`: C++ model loader, tokenizer, inference graph, chat client, and API server.
-- `cpp/shaders`: frozen WGSL kernels and semantic manifest.
+- `src`: C++ model loader, tokenizer, inference graph, chat client, and API server.
+- `shaders`: frozen WGSL kernels and semantic manifest.
 - `cpp/vendor/dawn`: ignored local Dawn SDK installation.
 - `cpp/build-dawn`: ignored local release build.
 
