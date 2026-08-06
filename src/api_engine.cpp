@@ -200,6 +200,10 @@ int main(int argc, char ** argv) try {
             pending += tokenizer.decode(next);
             const std::string piece = take_complete_utf8(pending);
             if (!piece.empty()) { result.text += piece; on_token(piece); }
+            if (result.completion_tokens + 1 >= limit) {
+                ++result.completion_tokens;
+                break;
+            }
             next = inference.step(next, static_cast<uint32_t>(prompt_ids.size()) + result.completion_tokens, temperature, top_p);
         }
         const std::string tail = take_complete_utf8(pending, true);
