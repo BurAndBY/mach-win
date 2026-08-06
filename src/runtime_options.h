@@ -21,7 +21,7 @@ inline RuntimeOptions parse_runtime_options(int argc, char ** argv, bool api) {
     const auto root = exe.parent_path().parent_path().parent_path();
     RuntimeOptions options;
     options.model_dir = root / "hf-cache" / "mach1-local";
-    options.shader_dir = root / "cpp" / "shaders";
+    options.shader_dir = root / "shaders";
 
     const auto take = [&](int & index, const std::string & argument, const std::string & name) {
         const std::string prefix = name + "=";
