@@ -1,37 +1,19 @@
-# Dependencies and local environments
-node_modules/
-.venv/
-__pycache__/
-*.pyc
-
-# Model weights, caches, and generated conversions
+# Local model data and generated binaries
 hf-cache/
 mach1-hf-f16/
 *.gguf
 *.safetensors
 
-# Vendored development checkout
+# Local toolchains and build output
 llama.cpp/
+node_modules/
+cpp/build/
+cpp/build-dawn/
+cpp/vendor/
+cpp/vendor-src/
+*.log
 
-# Reverse-engineering scratch files
-reference.html
-reference-*.js
-hf-tree.json
-model-readme.md
-BOARD.md
-RELEASE_NOTES.md
-0mxfld8av1ymn.css
-0321tn3f69j9_.js
-0ky2g5_ro137m.js
-3fsx0nodyt7hg.js
-
-# Browser prototype; native/ is the supported application
-index.html
-styles.css
-
-# Abandoned GGUF reconstruction experiment
-config.json
-convert_hf_to_gguf.py
-decode.py
-make-gguf.ps1
-reconstruct_hf.py
+# Local scratch/configuration
+.webui_secret_key
+__pycache__/
+*.pyc
