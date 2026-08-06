@@ -66,6 +66,10 @@ int main(int argc, char ** argv) try {
         for (; generated < options.max_tokens && prompt_ids.size() + generated + 1 < options.context_length; ++generated) {
             if (next == 248044 || next == 248046) break;
             std::cout << tokenizer.decode(next) << std::flush;
+            if (generated + 1 >= options.max_tokens || prompt_ids.size() + generated + 2 >= options.context_length) {
+                ++generated;
+                break;
+            }
             next = inference.step(next, static_cast<uint32_t>(prompt_ids.size() + generated), 0.7f, 0.9f);
         }
         const double decode_seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - decode_started).count();

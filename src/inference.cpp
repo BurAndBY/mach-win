@@ -181,8 +181,12 @@ uint32_t MachInference::step(uint32_t token, uint32_t position, float temperatur
     WGPUCommandEncoder encoder = wgpuDeviceCreateCommandEncoder(gpu_.device(), nullptr);
     wgpuCommandEncoderClearBuffer(encoder, model_.scratch_.compact_count.handle(), 0, WGPU_WHOLE_SIZE);
     WGPUComputePassEncoder pass = wgpuCommandEncoderBeginComputePass(encoder, nullptr);
+    WGPUComputePipeline active_pipeline = nullptr;
     for (const auto & operation : operations_) {
-        wgpuComputePassEncoderSetPipeline(pass, operation.pipeline->handle());
+        if (operation.pipeline->handle() != active_pipeline) {
+            active_pipeline = operation.pipeline->handle();
+            wgpuComputePassEncoderSetPipeline(pass, active_pipeline);
+        }
         wgpuComputePassEncoderSetBindGroup(pass, 0, operation.group, 0, nullptr);
         wgpuComputePassEncoderDispatchWorkgroups(pass, operation.x, operation.y, 1);
     }
