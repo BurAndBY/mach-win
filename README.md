@@ -1,5 +1,10 @@
 # Mach-1 Native Dawn Runtime
 
+> [!IMPORTANT]
+> **This repository is archived and no longer maintained.**
+>
+> Syzygy Research now maintains an official `llama.cpp` fork with native Mach-1 model support. Please use [**SyzygyResearch/llama.cpp-mach**](https://github.com/SyzygyResearch/llama.cpp-mach) instead.
+
 A standalone C++ / Dawn WebGPU runtime for **Mach-1 Small**.
 
 Runs directly on D3D12 or Vulkan from a local `hf-cache\mach1-local` snapshot with no Node.js dependency at runtime.
